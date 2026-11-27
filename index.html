@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bé Học Tiếng Trung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <button class="home-btn" id="homeBtn" aria-label="Về trang chủ">🏠</button>
+    <h1 class="logo">Bé Học <span class="hz">中文</span></h1>
+    <button class="pill py-toggle" id="pyBtn">拼 pinyin</button>
+    <div class="pill streak" title="Số ngày học liên tiếp">🔥 <b id="streak">0</b></div>
+    <div class="pill stars-total" title="Tổng số sao">⭐ <b id="totalStars">0</b></div>
+  </header>
+
+  <main id="app"></main>
+
+  <div id="celebrate" class="celebrate" hidden></div>
+
+  <!-- Thư viện vẽ & chấm nét chữ Hán (cần mạng; nếu không tải được, trang luyện viết dùng bảng viết tự do) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5.0/dist/hanzi-writer.min.js"></script>
+  <script src="data.js"></script>
+  <script src="data-talk.js"></script>
+  <script src="app.js"></script>
+  <script src="write.js"></script>
+  <script src="talk.js"></script>
+  <script>route();</script>
+</body>
+</html>
