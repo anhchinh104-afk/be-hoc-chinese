@@ -311,7 +311,7 @@ function viewLearn(t) {
     app.querySelector("#prev").onclick = () => { if (i > 0) { i--; render(); } };
     app.querySelector("#next").onclick = () => {
       if (i < t.words.length - 1) { i++; render(); }
-      else { celebrate(); go(`#/topic/${t.id}`); }
+      else { window.KW && KW.complete({ stars: 3 }); celebrate(); go(`#/topic/${t.id}`); }
     };
   };
   render();
@@ -333,7 +333,7 @@ function runQuiz({ questions, pool, mode, key, back }) {
           : `<p class="sub">Đây là gì nhỉ?</p>${pic(w)}`}
       </div>
       <div class="options">
-        ${opts.map(o => `<button class="opt" data-zh="${o.zh}">${isListen ? pic(o, "pic", true) : hz(o)}</button>`).join("")}
+        ${opts.map(o => `<button class="opt" data-zh="${o.zh}"${o.zh === w.zh ? ' data-ok="1"' : ""}>${isListen ? pic(o, "pic", true) : hz(o)}</button>`).join("")}
       </div>`;
     if (isListen) {
       speak(w.zh);
@@ -574,6 +574,7 @@ function viewTF(t) {
 // ---------- Kết quả ----------
 function showResult({ key, stars: st, line, back }) {
   if (key) stars.set(key, st);
+  window.KW && KW.complete({ stars: st });
   if (st >= 2) celebrate();
   const msg = st === 3 ? "Tuyệt vời! Giỏi quá! 🏆" : st === 2 ? "Giỏi lắm! Cố thêm chút nữa nhé! 💪" : "Thử lại lần nữa nhé! 🌈";
   speak(st === 3 ? "太棒了！" : st === 2 ? "很好！" : "加油！", 0.9);
@@ -643,7 +644,7 @@ function viewToneGame() {
         <button class="btn speak big" id="say">🔊 Nghe lại</button>
       </div>
       <div class="options">
-        ${set.py.map((p, i) => `<button class="opt" data-i="${i}"><span class="tmark">${p}</span><small class="muted">Thanh ${i + 1}</small></button>`).join("")}
+        ${set.py.map((p, i) => `<button class="opt" data-i="${i}"${i === k ? ' data-ok="1"' : ""}><span class="tmark">${p}</span><small class="muted">Thanh ${i + 1}</small></button>`).join("")}
       </div>`;
     speak(ch, 0.7);
     app.querySelector("#say").onclick = () => speak(ch, 0.7);
